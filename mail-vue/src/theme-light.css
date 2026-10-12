@@ -56,7 +56,7 @@ body:has(.mail-workspace) {
     --mail-editor-bg: #f3faf7;
     --mail-editor-bar: rgba(255, 255, 255, 0.28);
     --mail-editor-line: rgba(255, 255, 255, 0.55);
-    background: #e4f6f4 !important;
+    background: #c9e6df !important;
 }
 
 body:has(.mail-workspace) .mail-workspace,

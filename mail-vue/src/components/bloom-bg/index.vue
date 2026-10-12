@@ -23,12 +23,12 @@ const motion = [
 ]
 
 const lightColors = [
-  ['rgba(126,232,196,0.82)', 'rgba(126,232,196,0)'],
-  ['rgba(126,206,255,0.78)', 'rgba(126,206,255,0)'],
-  ['rgba(186,214,92,0.72)', 'rgba(186,214,92,0)'],
-  ['rgba(255,255,255,0.5)', 'rgba(255,255,255,0)'],
-  ['rgba(120,214,214,0.7)', 'rgba(120,214,214,0)'],
-  ['rgba(255,214,120,0.72)', 'rgba(255,214,120,0)'],
+  ['rgba(96,190,160,0.52)', 'rgba(96,190,160,0)'],
+  ['rgba(96,168,210,0.48)', 'rgba(96,168,210,0)'],
+  ['rgba(148,178,68,0.44)', 'rgba(148,178,68,0)'],
+  ['rgba(255,255,255,0.16)', 'rgba(255,255,255,0)'],
+  ['rgba(86,176,176,0.44)', 'rgba(86,176,176,0)'],
+  ['rgba(210,172,86,0.44)', 'rgba(210,172,86,0)'],
 ]
 
 const darkColors = [
@@ -62,16 +62,19 @@ function currentLeaves() {
 }
 
 function drawLeaves(time) {
-  ctx.fillStyle = uiStore.dark ? '#0c1a1e' : '#e4f6f4'
+  ctx.fillStyle = uiStore.dark ? '#0c1a1e' : '#c9e6df'
   ctx.fillRect(0, 0, width, height)
+
+  // 仅放大覆盖范围，颜色不变；大屏边角也能铺到
+  const coverBoost = Math.min(1.45, Math.max(1, Math.sqrt(Math.max(width, height) / 1000)))
 
   currentLeaves().forEach(leaf => {
     const dx = Math.sin(time * leaf.speed + leaf.phase) * 25
     const dy = Math.cos(time * leaf.speed * 0.7 + leaf.phase * 1.3) * 20
     const cx = leaf.x * width + dx
     const cy = leaf.y * height + dy
-    const rx = leaf.rx * width
-    const ry = leaf.ry * height
+    const rx = leaf.rx * width * coverBoost
+    const ry = leaf.ry * height * coverBoost
     const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, Math.max(rx, ry))
     grad.addColorStop(0, leaf.color1)
     grad.addColorStop(0.5, leaf.color1.replace(/[\d.]+\)$/, '0.3)'))
@@ -85,7 +88,8 @@ function drawLeaves(time) {
 }
 
 function draw(time) {
-  ctx.filter = 'blur(50px)'
+  const blurPx = Math.round(Math.min(100, Math.max(50, Math.max(width, height) * 0.045)))
+  ctx.filter = `blur(${blurPx}px)`
   drawLeaves(time)
   ctx.filter = 'none'
   frame = requestAnimationFrame(draw)
