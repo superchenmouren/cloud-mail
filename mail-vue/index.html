@@ -59,7 +59,9 @@
     var SCATTER = 1100;  // 散开时长 ms
     var DRIFT = 500;     // 散开后漂移 ms
     var CYCLE = GATHER + HOLD + SCATTER + DRIFT;
-    var MIN_SHOW = GATHER + HOLD; // 至少完整出现一次
+    // 已登录直接进邮箱时不强制完整播放，应用就绪即快速淡出；
+    // 未登录进登录页时至少完整出现一次。
+    var MIN_SHOW = localStorage.getItem('token') ? 0 : GATHER + HOLD;
 
     var cv = document.getElementById('loader-canvas');
     var ctx = cv.getContext('2d');
