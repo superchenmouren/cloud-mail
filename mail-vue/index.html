@@ -22,6 +22,8 @@
     const bg = isDark ? (isMobile ? '#141414' : '#000000') : (isMobile ? '#191A23' : '#F1F1F1');
     metaTag.setAttribute('content', bg);
     document.documentElement.style.background = localStorage.getItem('token') ? bg : '#040d16';
+    window.__themeBg = bg;
+    window.__themeBg = bg;
   </script>
 </head>
 <style>
@@ -134,8 +136,17 @@
     // 首次进入：已登录不展示动画；未登录短暂展示（等背景图）
     var first = document.getElementById('loading-first');
     if (first) {
-      if (localStorage.getItem('token')) first.remove();
-      else startLoader(first, FULL);
+      if (localStorage.getItem('token')) {
+        first.style.background = window.__themeBg || '#191A23';
+        current = { start: performance.now(), ready: false, done: null, finishing: false, timer: 0,
+          check: function () {
+            if (this.finishing || !this.ready) return;
+            this.finishing = true;
+            var self = this;
+            first.classList.add('fade-out');
+            setTimeout(function () { first.remove(); if (current === self) current = null; if (self.done) self.done(); }, 200);
+          } };
+      } else startLoader(first, FULL);
     }
 
     // 站内再次触发（如退出登录回登录页加载背景图）：完整播放一轮
