@@ -121,6 +121,23 @@ function loadBackground(next) {
 
     const settingStore = useSettingStore();
 
+    // 站内触发加载背景图（如退出登录回登录页）时，播一次星尘动画；
+    // 首次进入的动画已在 index.html 中启动，不重复触发。
+    const replay = !first && typeof window.showAppLoading === 'function';
+    if (replay) {
+        window.showAppLoading();
+    }
+
+    let settled = false;
+    const proceed = () => {
+        if (settled) return;
+        settled = true;
+        next();
+        if (replay && typeof window.finishAppLoading === 'function') {
+            window.finishAppLoading();
+        }
+    };
+
     if (settingStore.settings.background) {
 
         const src = cvtR2Url(settingStore.settings.background);
@@ -128,22 +145,20 @@ function loadBackground(next) {
         const img = new Image();
         img.src = src;
 
-        img.onload = () => {
-            next()
-        };
+        img.onload = proceed;
 
         img.onerror = () => {
             console.warn("背景图片加载失败:", img.src);
-            next()
+            proceed()
         };
 
         setTimeout(() => {
             console.warn("背景加载超时，已放行");
-            next()
+            proceed()
         }, 3000)
 
     } else {
-        next()
+        proceed()
     }
 
 }
