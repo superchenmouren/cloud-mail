@@ -33,7 +33,7 @@
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   }
   #loading-first.fade-out { opacity: 0; pointer-events: none; }
-  .loader-aurora { position: absolute; inset: -20%; pointer-events: none; filter: blur(60px); opacity: .85; }
+  .loader-aurora { position: absolute; inset: -20%; pointer-events: none; filter: blur(42px); opacity: .85; }
   .loader-aurora i { position: absolute; border-radius: 50%; }
   .loader-aurora i:nth-child(1) { width: 55vmax; height: 55vmax; left: -12%; top: -22%; background: radial-gradient(circle, rgba(20,184,166,.34), transparent 65%); animation: loader-drift1 16s ease-in-out infinite alternate; }
   .loader-aurora i:nth-child(2) { width: 48vmax; height: 48vmax; right: -14%; top: 6%; background: radial-gradient(circle, rgba(56,130,246,.26), transparent 65%); animation: loader-drift2 20s ease-in-out infinite alternate; }
@@ -41,27 +41,49 @@
   .loader-aurora i:nth-child(4) { width: 26vmax; height: 26vmax; right: 20%; bottom: -12%; background: radial-gradient(circle, rgba(252,211,106,.13), transparent 65%); animation: loader-drift2 18s ease-in-out infinite alternate-reverse; }
   @keyframes loader-drift1 { from { transform: translate(0,0) scale(1); } to { transform: translate(9vw,6vh) scale(1.14); } }
   @keyframes loader-drift2 { from { transform: translate(0,0) scale(1.1); } to { transform: translate(-8vw,9vh) scale(.94); } }
+  .loader-aurora i:nth-child(5) { width: 20vmax; height: 20vmax; left: 8%; bottom: 12%; background: radial-gradient(circle, rgba(45,212,191,.16), transparent 65%); animation: loader-drift2 14s ease-in-out infinite alternate; }
+  .loader-aurora i:nth-child(6) { width: 16vmax; height: 16vmax; right: 34%; top: -6%; background: radial-gradient(circle, rgba(167,139,250,.15), transparent 65%); animation: loader-drift1 15s ease-in-out infinite alternate-reverse; }
+  .loader-glow { position: absolute; left: 50%; top: 46%; width: 72vmin; height: 40vmin; transform: translate(-50%,-50%); pointer-events: none; background: radial-gradient(ellipse, rgba(45,212,191,.13), transparent 68%); animation: loader-breathe 5.5s ease-in-out infinite; }
+  @keyframes loader-breathe { 0%,100% { opacity: .55; } 50% { opacity: 1; } }
   .loader-vignette { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 78% 66% at 50% 46%, transparent 42%, rgba(1,5,11,.72) 100%); }
   .loader-stars { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
   .loader-content { position: relative; display: flex; flex-direction: column; align-items: center; gap: 26px; }
   .loader-word { display: flex; gap: 10px; }
   .loader-word span {
     font-size: clamp(38px, 9vw, 76px); font-weight: 800; letter-spacing: 2px;
-    color: rgba(190, 230, 225, 0.16);
-    animation: loader-glow 3.6s ease-in-out infinite;
+    color: #d9fff4; text-shadow: 0 0 18px rgba(45,212,191,.65), 0 0 42px rgba(20,184,166,.4); opacity: .18; will-change: opacity, transform;
+    animation: loader-glow 4.2s linear infinite;
   }
   .loader-word .sp { width: clamp(16px, 4vw, 34px); }
   @keyframes loader-glow {
-    0%, 100% { color: rgba(190,230,225,.16); text-shadow: none; transform: translateY(0); }
-    18% { color: #d9fff4; text-shadow: 0 0 8px rgba(94,234,212,.95), 0 0 30px rgba(45,212,191,.75), 0 0 64px rgba(20,184,166,.55); transform: translateY(-4px); }
-    42% { color: #a7f3e4; text-shadow: 0 0 18px rgba(45,212,191,.55); }
+    0% { opacity: 0.180; transform: translate3d(0,-0.00px,0); }
+    5% { opacity: 0.243; transform: translate3d(0,-0.31px,0); }
+    10% { opacity: 0.412; transform: translate3d(0,-1.13px,0); }
+    15% { opacity: 0.636; transform: translate3d(0,-2.22px,0); }
+    20% { opacity: 0.846; transform: translate3d(0,-3.25px,0); }
+    25% { opacity: 0.977; transform: translate3d(0,-3.89px,0); }
+    30% { opacity: 0.990; transform: translate3d(0,-3.95px,0); }
+    35% { opacity: 0.880; transform: translate3d(0,-3.41px,0); }
+    40% { opacity: 0.681; transform: translate3d(0,-2.45px,0); }
+    45% { opacity: 0.455; transform: translate3d(0,-1.34px,0); }
+    50% { opacity: 0.269; transform: translate3d(0,-0.44px,0); }
+    55% { opacity: 0.183; transform: translate3d(0,-0.01px,0); }
+    60% { opacity: 0.180; transform: translate3d(0,-0.00px,0); }
+    65% { opacity: 0.180; transform: translate3d(0,-0.00px,0); }
+    70% { opacity: 0.180; transform: translate3d(0,-0.00px,0); }
+    75% { opacity: 0.180; transform: translate3d(0,-0.00px,0); }
+    80% { opacity: 0.180; transform: translate3d(0,-0.00px,0); }
+    85% { opacity: 0.180; transform: translate3d(0,-0.00px,0); }
+    90% { opacity: 0.180; transform: translate3d(0,-0.00px,0); }
+    95% { opacity: 0.180; transform: translate3d(0,-0.00px,0); }
+    100% { opacity: 0.180; transform: translate3d(0,-0.00px,0); }
   }
   .loader-bar { width: min(300px, 64vw); height: 3px; border-radius: 3px; position: relative; overflow: hidden; background: rgba(255,255,255,.08); }
   .loader-bar i {
     position: absolute; inset: 0; border-radius: 3px;
     background: linear-gradient(90deg, #0f766e, #2dd4bf, #a7f3e4, #fcd36a, #f0abfc, #38bdf8, #2dd4bf, #0f766e);
     background-size: 300% 100%;
-    filter: drop-shadow(0 0 6px rgba(45,212,191,.65));
+    box-shadow: 0 0 10px rgba(45,212,191,.55);
     animation: loader-flow 5.5s linear infinite;
   }
   @keyframes loader-flow { 0% { background-position: 0% 0; } 100% { background-position: -300% 0; } }
@@ -103,9 +125,9 @@
       'SUPER MAIL'.split('').forEach(function (ch, i) {
         word += ch === ' '
           ? '<span class="sp"></span>'
-          : '<span style="animation-delay:' + (i * 0.24) + 's">' + ch + '</span>';
+          : '<span style="animation-delay:' + (i * 0.16) + 's">' + ch + '</span>';
       });
-      el.innerHTML = '<div class="loader-aurora"><i></i><i></i><i></i><i></i></div>'
+      el.innerHTML = '<div class="loader-aurora"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="loader-glow"></div>'
         + '<canvas class="loader-stars"></canvas><div class="loader-vignette"></div>'
         + '<div class="loader-content"><div class="loader-word">' + word + '</div>'
         + '<div class="loader-bar"><i></i></div>'
