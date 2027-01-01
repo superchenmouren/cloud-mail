@@ -61,7 +61,7 @@
         </el-menu-item>
         <el-menu-item @click="router.push({name: 'sys-setting'})" index="sys-setting" v-perm="'setting:query'"
                       :class="route.meta.name === 'sys-setting' ? 'choose-item' : ''">
-          <span class="icon-chip" style="background:rgba(148,163,184,.16)"><Icon icon="eos-icons:system-ok-outlined" width="17" height="17" style="margin-left: 2px" style="color:#a8bdd0" /></span>
+          <span class="icon-chip" style="background:rgba(148,163,184,.16)"><Icon icon="eos-icons:system-ok-outlined" width="17" height="17" style="color:#a8bdd0" /></span>
           <span class="menu-name" style="margin-left: 12px">{{$t('SystemSettings')}}</span>
         </el-menu-item>
       </el-menu>
