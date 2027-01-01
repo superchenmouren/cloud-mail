@@ -23,118 +23,128 @@
   </script>
 </head>
 <style>
-  html { background: #07141f; }
+  html { background: #040d16; }
   #loading-first {
     position: fixed; inset: 0; z-index: 500;
-    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 26px;
     overflow: hidden;
-    background: radial-gradient(ellipse 90% 70% at 50% 38%, #123a4a 0%, #07141f 75%);
+    background: #040d16;
     transition: opacity 0.45s ease;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   }
   #loading-first.fade-out { opacity: 0; pointer-events: none; }
-  #loader-canvas { width: min(340px, 88vw); height: auto; }
-  .loader-brand { margin-top: 4px; font-size: 17px; font-weight: 600; letter-spacing: 6px; color: #eafffa; }
-  .loader-title { margin-top: 9px; font-size: 13px; letter-spacing: 3px; color: rgba(234, 255, 250, 0.55); }
+  .loader-aurora { position: absolute; inset: -20%; pointer-events: none; filter: blur(60px); opacity: .85; }
+  .loader-aurora i { position: absolute; border-radius: 50%; }
+  .loader-aurora i:nth-child(1) { width: 55vmax; height: 55vmax; left: -12%; top: -22%; background: radial-gradient(circle, rgba(20,184,166,.34), transparent 65%); animation: loader-drift1 16s ease-in-out infinite alternate; }
+  .loader-aurora i:nth-child(2) { width: 48vmax; height: 48vmax; right: -14%; top: 6%; background: radial-gradient(circle, rgba(56,130,246,.26), transparent 65%); animation: loader-drift2 20s ease-in-out infinite alternate; }
+  .loader-aurora i:nth-child(3) { width: 42vmax; height: 42vmax; left: 26%; bottom: -30%; background: radial-gradient(circle, rgba(124,93,250,.22), transparent 65%); animation: loader-drift1 24s ease-in-out infinite alternate-reverse; }
+  .loader-aurora i:nth-child(4) { width: 26vmax; height: 26vmax; right: 20%; bottom: -12%; background: radial-gradient(circle, rgba(252,211,106,.13), transparent 65%); animation: loader-drift2 18s ease-in-out infinite alternate-reverse; }
+  @keyframes loader-drift1 { from { transform: translate(0,0) scale(1); } to { transform: translate(9vw,6vh) scale(1.14); } }
+  @keyframes loader-drift2 { from { transform: translate(0,0) scale(1.1); } to { transform: translate(-8vw,9vh) scale(.94); } }
+  .loader-vignette { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 78% 66% at 50% 46%, transparent 42%, rgba(1,5,11,.72) 100%); }
+  .loader-stars { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .loader-content { position: relative; display: flex; flex-direction: column; align-items: center; gap: 26px; }
+  .loader-word { display: flex; gap: 10px; }
+  .loader-word span {
+    font-size: clamp(38px, 9vw, 76px); font-weight: 800; letter-spacing: 2px;
+    color: rgba(190, 230, 225, 0.16);
+    animation: loader-glow 3.6s ease-in-out infinite;
+  }
+  .loader-word .sp { width: clamp(16px, 4vw, 34px); }
+  @keyframes loader-glow {
+    0%, 100% { color: rgba(190,230,225,.16); text-shadow: none; transform: translateY(0); }
+    18% { color: #d9fff4; text-shadow: 0 0 8px rgba(94,234,212,.95), 0 0 30px rgba(45,212,191,.75), 0 0 64px rgba(20,184,166,.55); transform: translateY(-4px); }
+    42% { color: #a7f3e4; text-shadow: 0 0 18px rgba(45,212,191,.55); }
+  }
+  .loader-bar { width: min(300px, 64vw); height: 3px; border-radius: 3px; position: relative; overflow: hidden; background: rgba(255,255,255,.08); }
+  .loader-bar i {
+    position: absolute; inset: 0; border-radius: 3px;
+    background: linear-gradient(90deg, #0f766e, #2dd4bf, #a7f3e4, #fcd36a, #f0abfc, #38bdf8, #2dd4bf, #0f766e);
+    background-size: 300% 100%;
+    filter: drop-shadow(0 0 6px rgba(45,212,191,.65));
+    animation: loader-flow 5.5s linear infinite;
+  }
+  @keyframes loader-flow { 0% { background-position: 0% 0; } 100% { background-position: -300% 0; } }
+  .loader-title { font-size: 14px; letter-spacing: 8px; color: rgba(220,245,240,.55); }
 </style>
 <body>
-<div id="loading-first">
-  <canvas id="loader-canvas" width="680" height="320" aria-hidden="true"></canvas>
-  <div class="loader-brand">SUPER MAIL</div>
-  <div class="loader-title" id="loader-title">正在加载</div>
-</div>
+<div id="loading-first"></div>
 <script>
   (function () {
-    // 星尘汇聚成信封：至少完整播放一次（汇聚+停留），
-    // 就绪先到也要等动画跑完；动画跑完还没好则散开重组循环。
-    var GATHER = 1700, HOLD = 800, SCATTER = 1100, DRIFT = 500;
-    var CYCLE = GATHER + HOLD + SCATTER + DRIFT;
-    var FULL = GATHER + HOLD;
+    // SUPER MAIL 逐字发光 + 流彩进度条（循环）：至少完整亮一轮，
+    // 就绪先到也要等一轮跑完；没加载完则继续循环发光。
+    var FULL = 2800;
     var current = null;
 
-    function buildOverlay() {
-      var el = document.createElement('div');
-      el.id = 'loading-first';
+    function startStars(el) {
+      var sc = el.querySelector('.loader-stars');
+      if (!sc) return;
+      var sx = sc.getContext('2d'), dpr = window.devicePixelRatio || 1, stars = [];
+      sc.width = window.innerWidth * dpr; sc.height = window.innerHeight * dpr;
+      for (var i = 0; i < 150; i++) stars.push({ x: Math.random() * sc.width, y: Math.random() * sc.height,
+        ph: Math.random() * 7, s: (0.5 + Math.random() * 1.1) * dpr, gold: Math.random() < 0.1 });
+      (function twinkle(now) {
+        if (!document.body.contains(sc)) return;
+        var t = now / 1000;
+        sx.clearRect(0, 0, sc.width, sc.height);
+        for (var j = 0; j < stars.length; j++) {
+          var s = stars[j], a = 0.10 + 0.32 * Math.abs(Math.sin(t * 1.1 + s.ph));
+          sx.beginPath(); sx.arc(s.x, s.y, s.s, 0, 7);
+          sx.fillStyle = s.gold ? 'rgba(252,220,150,' + a + ')' : 'rgba(205,232,255,' + a + ')';
+          sx.fill();
+        }
+        requestAnimationFrame(twinkle);
+      })(performance.now());
+    }
+
+    function fillOverlay(el) {
       var isZh = (navigator.language || '').toLowerCase().startsWith('zh');
-      el.innerHTML = '<canvas id="loader-canvas" width="680" height="320" aria-hidden="true"></canvas>'
-        + '<div class="loader-brand">SUPER MAIL</div>'
-        + '<div class="loader-title">' + (isZh ? '正在加载' : 'Loading') + '</div>';
-      return el;
+      var word = '';
+      'SUPER MAIL'.split('').forEach(function (ch, i) {
+        word += ch === ' '
+          ? '<span class="sp"></span>'
+          : '<span style="animation-delay:' + (i * 0.24) + 's">' + ch + '</span>';
+      });
+      el.innerHTML = '<div class="loader-aurora"><i></i><i></i><i></i><i></i></div>'
+        + '<canvas class="loader-stars"></canvas><div class="loader-vignette"></div>'
+        + '<div class="loader-content"><div class="loader-word">' + word + '</div>'
+        + '<div class="loader-bar"><i></i></div>'
+        + '<div class="loader-title">' + (isZh ? '正在加载' : 'Loading') + '</div></div>';
+      startStars(el);
     }
 
     function startLoader(preloader, minShow) {
-      var cv = preloader.querySelector('#loader-canvas');
-      var ctx = cv.getContext('2d');
-      var W = cv.width, H = cv.height, cx = W / 2, cy = H / 2;
-      var targets = [];
-      function line(x1, y1, x2, y2, n) {
-        for (var i = 0; i < n; i++) {
-          var t = n === 1 ? 0 : i / (n - 1);
-          targets.push([x1 + (x2 - x1) * t, y1 + (y2 - y1) * t]);
-        }
-      }
-      var ex = 170, ey = 82;
-      line(cx - ex, cy - ey, cx + ex, cy - ey, 68);
-      line(cx + ex, cy - ey, cx + ex, cy + ey, 38);
-      line(cx + ex, cy + ey, cx - ex, cy + ey, 68);
-      line(cx - ex, cy + ey, cx - ex, cy - ey, 38);
-      line(cx - ex, cy - ey, cx, cy + 20, 50);
-      line(cx, cy + 20, cx + ex, cy - ey, 50);
-      var particles = targets.map(function (t) {
-        return { tx: t[0], ty: t[1], a: Math.random() * Math.PI * 2,
-          r: 130 + Math.random() * 180, sp: 0.004 + Math.random() * 0.008,
-          ph: Math.random() * Math.PI * 2 };
-      });
-      var state = { start: performance.now(), ready: false, done: null, finishing: false, raf: 0 };
-      function ease(k) { return k * k * (3 - 2 * k); }
-      function frame(now) {
-        var elapsed = now - state.start;
-        var cycle = elapsed % CYCLE;
-        var k;
-        if (cycle < GATHER) k = cycle / GATHER;
-        else if (cycle < FULL) k = 1;
-        else if (cycle < FULL + SCATTER) k = 1 - (cycle - FULL) / SCATTER;
-        else k = 0;
-        k = ease(Math.max(0, Math.min(1, k)));
-        ctx.clearRect(0, 0, W, H);
-        for (var i = 0; i < particles.length; i++) {
-          var p = particles[i];
-          p.a += p.sp * (1.6 - k);
-          var ox = cx + Math.cos(p.a) * p.r * 1.3;
-          var oy = cy + Math.sin(p.a) * p.r * 0.6 + Math.sin(elapsed / 700 + p.ph) * 9;
-          ctx.beginPath();
-          ctx.arc(ox + (p.tx - ox) * k, oy + (p.ty - oy) * k, 1.5 + k * 1.7, 0, 7);
-          ctx.fillStyle = 'rgba(' + Math.round(140 + k * 90) + ',240,215,' + (0.35 + k * 0.65) + ')';
-          ctx.shadowColor = 'rgba(94,234,212,0.9)';
-          ctx.shadowBlur = k * 11;
-          ctx.fill();
-        }
-        if (state.ready && !state.finishing && elapsed >= minShow) {
+      fillOverlay(preloader);
+      var state = { start: performance.now(), ready: false, done: null, finishing: false, timer: 0 };
+      function check() {
+        if (state.finishing) return;
+        var wait = Math.max(0, minShow - (performance.now() - state.start));
+        if (state.ready && wait === 0) {
           state.finishing = true;
-          cancelAnimationFrame(state.raf);
           preloader.classList.add('fade-out');
           setTimeout(function () {
             preloader.remove();
             if (current === state) current = null;
             if (state.done) state.done();
           }, 480);
-          return;
+        } else if (state.ready) {
+          state.timer = setTimeout(check, wait);
         }
-        state.raf = requestAnimationFrame(frame);
       }
-      state.raf = requestAnimationFrame(frame);
+      state.check = check;
       current = state;
       return state;
     }
 
-    // 首次进入：未登录完整播放一次；已登录快速淡出
+    // 首次进入：未登录完整播放一轮；已登录快速淡出
     var first = document.getElementById('loading-first');
     if (first) startLoader(first, localStorage.getItem('token') ? 0 : FULL);
 
-    // 站内再次触发（如退出登录回登录页加载背景图）：完整播放一次
+    // 站内再次触发（如退出登录回登录页加载背景图）：完整播放一轮
     window.showAppLoading = function () {
       if (current && !current.finishing) return;
-      var el = buildOverlay();
+      var el = document.createElement('div');
+      el.id = 'loading-first';
       document.body.appendChild(el);
       startLoader(el, FULL);
     };
@@ -144,6 +154,7 @@
       if (current.ready) return;
       current.ready = true;
       current.done = done;
+      current.check();
     };
   })();
 </script>
