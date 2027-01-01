@@ -19,7 +19,9 @@
     }
     const metaTag = document.getElementById('theme-color-meta');
     const isMobile =  !window.matchMedia("(pointer: fine) and (hover: hover)").matches;
-    metaTag.setAttribute('content', isDark ? (isMobile ? '#141414' : '#000000') : (isMobile ? '#191A23' : '#F1F1F1'));
+    const bg = isDark ? (isMobile ? '#141414' : '#000000') : (isMobile ? '#191A23' : '#F1F1F1');
+    metaTag.setAttribute('content', bg);
+    document.documentElement.style.background = localStorage.getItem('token') ? bg : '#040d16';
   </script>
 </head>
 <style>
