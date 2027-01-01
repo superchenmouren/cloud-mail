@@ -33,7 +33,7 @@
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   }
   #loading-first.fade-out { opacity: 0; pointer-events: none; }
-  .loader-aurora { position: absolute; inset: -20%; pointer-events: none; filter: blur(42px); opacity: .85; }
+  .loader-aurora { position: absolute; inset: -20%; pointer-events: none; filter: blur(36px); opacity: .85; }
   .loader-aurora i { position: absolute; border-radius: 50%; }
   .loader-aurora i:nth-child(1) { width: 55vmax; height: 55vmax; left: -12%; top: -22%; background: radial-gradient(circle, rgba(20,184,166,.34), transparent 65%); animation: loader-drift1 16s ease-in-out infinite alternate; }
   .loader-aurora i:nth-child(2) { width: 48vmax; height: 48vmax; right: -14%; top: 6%; background: radial-gradient(circle, rgba(56,130,246,.26), transparent 65%); animation: loader-drift2 20s ease-in-out infinite alternate; }
@@ -48,36 +48,13 @@
   .loader-vignette { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 78% 66% at 50% 46%, transparent 42%, rgba(1,5,11,.72) 100%); }
   .loader-stars { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
   .loader-content { position: relative; display: flex; flex-direction: column; align-items: center; gap: 26px; }
-  .loader-word { display: flex; gap: 10px; }
-  .loader-word span {
-    font-size: clamp(38px, 9vw, 76px); font-weight: 800; letter-spacing: 2px;
-    color: #d9fff4; text-shadow: 0 0 18px rgba(45,212,191,.65), 0 0 42px rgba(20,184,166,.4); opacity: .18; will-change: opacity, transform;
-    animation: loader-glow 4.2s linear infinite;
+  .loader-word {
+    font-size: clamp(38px, 9vw, 76px); font-weight: 800; letter-spacing: 6px; white-space: nowrap;
+    background: linear-gradient(100deg, rgba(160,215,205,.36) 0%, rgba(160,215,205,.36) 38%, #eafff8 47%, #7ef0d4 50%, #eafff8 53%, rgba(160,215,205,.36) 62%, rgba(160,215,205,.36) 100%);
+    background-size: 260% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: loader-sweep 3.4s ease-in-out infinite alternate;
   }
-  .loader-word .sp { width: clamp(16px, 4vw, 34px); }
-  @keyframes loader-glow {
-    0% { opacity: 0.180; transform: translate3d(0,-0.00px,0); }
-    5% { opacity: 0.243; transform: translate3d(0,-0.31px,0); }
-    10% { opacity: 0.412; transform: translate3d(0,-1.13px,0); }
-    15% { opacity: 0.636; transform: translate3d(0,-2.22px,0); }
-    20% { opacity: 0.846; transform: translate3d(0,-3.25px,0); }
-    25% { opacity: 0.977; transform: translate3d(0,-3.89px,0); }
-    30% { opacity: 0.990; transform: translate3d(0,-3.95px,0); }
-    35% { opacity: 0.880; transform: translate3d(0,-3.41px,0); }
-    40% { opacity: 0.681; transform: translate3d(0,-2.45px,0); }
-    45% { opacity: 0.455; transform: translate3d(0,-1.34px,0); }
-    50% { opacity: 0.269; transform: translate3d(0,-0.44px,0); }
-    55% { opacity: 0.183; transform: translate3d(0,-0.01px,0); }
-    60% { opacity: 0.180; transform: translate3d(0,-0.00px,0); }
-    65% { opacity: 0.180; transform: translate3d(0,-0.00px,0); }
-    70% { opacity: 0.180; transform: translate3d(0,-0.00px,0); }
-    75% { opacity: 0.180; transform: translate3d(0,-0.00px,0); }
-    80% { opacity: 0.180; transform: translate3d(0,-0.00px,0); }
-    85% { opacity: 0.180; transform: translate3d(0,-0.00px,0); }
-    90% { opacity: 0.180; transform: translate3d(0,-0.00px,0); }
-    95% { opacity: 0.180; transform: translate3d(0,-0.00px,0); }
-    100% { opacity: 0.180; transform: translate3d(0,-0.00px,0); }
-  }
+  @keyframes loader-sweep { from { background-position: 115% 0; } to { background-position: -15% 0; } }
   .loader-bar { width: min(300px, 64vw); height: 3px; border-radius: 3px; position: relative; overflow: hidden; background: rgba(255,255,255,.08); }
   .loader-bar i {
     position: absolute; inset: 0; border-radius: 3px;
@@ -103,7 +80,7 @@
       if (!sc) return;
       var sx = sc.getContext('2d'), dpr = window.devicePixelRatio || 1, stars = [];
       sc.width = window.innerWidth * dpr; sc.height = window.innerHeight * dpr;
-      for (var i = 0; i < 150; i++) stars.push({ x: Math.random() * sc.width, y: Math.random() * sc.height,
+      for (var i = 0; i < 90; i++) stars.push({ x: Math.random() * sc.width, y: Math.random() * sc.height,
         ph: Math.random() * 7, s: (0.5 + Math.random() * 1.1) * dpr, gold: Math.random() < 0.1 });
       (function twinkle(now) {
         if (!document.body.contains(sc)) return;
@@ -121,15 +98,9 @@
 
     function fillOverlay(el) {
       var isZh = (navigator.language || '').toLowerCase().startsWith('zh');
-      var word = '';
-      'SUPER MAIL'.split('').forEach(function (ch, i) {
-        word += ch === ' '
-          ? '<span class="sp"></span>'
-          : '<span style="animation-delay:' + (i * 0.16) + 's">' + ch + '</span>';
-      });
       el.innerHTML = '<div class="loader-aurora"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="loader-glow"></div>'
         + '<canvas class="loader-stars"></canvas><div class="loader-vignette"></div>'
-        + '<div class="loader-content"><div class="loader-word">' + word + '</div>'
+        + '<div class="loader-content"><div class="loader-word">SUPER MAIL</div>'
         + '<div class="loader-bar"><i></i></div>'
         + '<div class="loader-title">' + (isZh ? '正在加载' : 'Loading') + '</div></div>';
       startStars(el);
