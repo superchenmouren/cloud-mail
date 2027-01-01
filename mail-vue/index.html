@@ -72,7 +72,7 @@
   (function () {
     // SUPER MAIL 逐字发光 + 流彩进度条（循环）：至少完整亮一轮，
     // 就绪先到也要等一轮跑完；没加载完则继续循环发光。
-    var FULL = 2800;
+    var FULL = 600;
     var current = null;
 
     function startStars(el) {
@@ -129,9 +129,12 @@
       return state;
     }
 
-    // 首次进入：未登录完整播放一轮；已登录快速淡出
+    // 首次进入：已登录不展示动画；未登录短暂展示（等背景图）
     var first = document.getElementById('loading-first');
-    if (first) startLoader(first, localStorage.getItem('token') ? 0 : FULL);
+    if (first) {
+      if (localStorage.getItem('token')) first.remove();
+      else startLoader(first, FULL);
+    }
 
     // 站内再次触发（如退出登录回登录页加载背景图）：完整播放一轮
     window.showAppLoading = function () {
