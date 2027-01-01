@@ -8,61 +8,61 @@
       <el-menu :collapse="false" text-color="#fff" active-text-color="#fff" style="margin-top: 10px">
         <el-menu-item @click="router.push({name: 'email'})" index="email"
                       :class="route.meta.name === 'email' ? 'choose-item' : ''">
-          <span class="icon-chip" style="background:rgba(45,212,191,.16)"><Icon icon="hugeicons:mailbox-01" width="17" height="17" style="color:#5eead4" /></span>
-          <span class="menu-name" style="margin-left: 12px">{{$t('inbox')}}</span>
+          <Icon icon="hugeicons:mailbox-01" width="20" height="20" />
+          <span class="menu-name" style="margin-left: 16px">{{$t('inbox')}}</span>
         </el-menu-item>
         <el-menu-item @click="router.push({name: 'send'})" index="send" v-perm="'email:send'"
                       :class="route.meta.name === 'send' ? 'choose-item' : ''">
-          <span class="icon-chip" style="background:rgba(167,139,250,.16)"><Icon icon="cil:send" width="17" height="17" style="color:#c4b5fd" /></span>
-          <span class="menu-name" style="margin-left: 12px">{{$t('sent')}}</span>
+          <Icon icon="cil:send" width="20" height="20" />
+          <span class="menu-name" style="margin-left: 16px">{{$t('sent')}}</span>
         </el-menu-item>
         <el-menu-item @click="router.push({name: 'draft'})" index="draft" v-perm="'email:send'"
                       :class="route.meta.name === 'draft' ? 'choose-item' : ''">
-          <span class="icon-chip" style="background:rgba(148,163,184,.16)"><Icon icon="ep:document" width="17" height="17" style="color:#a8bdd0" /></span>
-          <span class="menu-name" style="margin-left: 12px">{{$t('drafts')}}</span>
+          <Icon icon="ep:document" width="19" height="19" />
+          <span class="menu-name" style="margin-left: 17px">{{$t('drafts')}}</span>
         </el-menu-item>
         <el-menu-item @click="router.push({name: 'star'})" index="star"
                       :class="route.meta.name === 'star' ? 'choose-item' : ''">
-          <span class="icon-chip" style="background:rgba(251,191,36,.15)"><Icon icon="solar:star-line-duotone" width="17" height="17" style="color:#fbbf24" /></span>
-          <span class="menu-name" style="margin-left: 12px">{{$t('starred')}}</span>
+          <Icon icon="solar:star-line-duotone" width="20" height="20" />
+          <span class="menu-name" style="margin-left: 16px">{{$t('starred')}}</span>
         </el-menu-item>
         <el-menu-item @click="router.push({name: 'setting'})" index="setting"
                       :class="route.meta.name === 'setting' ? 'choose-item' : ''">
-          <span class="icon-chip" style="background:rgba(148,163,184,.16)"><Icon icon="fluent:settings-48-regular" width="17" height="17" style="color:#a8bdd0" /></span>
-          <span class="menu-name" style="margin-left: 12px">{{$t('settings')}}</span>
+          <Icon icon="fluent:settings-48-regular" width="20" height="20" />
+          <span class="menu-name" style="margin-left: 16px">{{$t('settings')}}</span>
         </el-menu-item>
         <div class="manage-title" v-perm="['all-email:query','user:query','role:query','setting:query','analysis:query','reg-key:query']">
           <div>{{$t('manage')}}</div>
         </div>
         <el-menu-item @click="router.push({name: 'analysis'})" index="analysis" v-perm="'analysis:query'"
                       :class="route.meta.name === 'analysis' ? 'choose-item' : ''">
-          <span class="icon-chip" style="background:rgba(56,189,248,.15)"><Icon icon="fluent:data-pie-20-regular" width="17" height="17" style="color:#7dd3fc" /></span>
-          <span class="menu-name" style="margin-left: 12px">{{$t('analytics')}}</span>
+          <Icon icon="fluent:data-pie-20-regular" width="24" height="24" />
+          <span class="menu-name" style="margin-left: 13px">{{$t('analytics')}}</span>
         </el-menu-item>
         <el-menu-item @click="router.push({name: 'user'})" index="user" v-perm="'user:query'"
                       :class="route.meta.name === 'user' ? 'choose-item' : ''">
-          <span class="icon-chip" style="background:rgba(244,114,182,.14)"><Icon icon="si:user-alt-2-line" width="17" height="17" style="color:#f9a8d4" /></span>
-          <span class="menu-name" style="margin-left: 12px">{{$t('allUsers')}}</span>
+          <Icon icon="si:user-alt-2-line" width="20" height="20" />
+          <span class="menu-name" style="margin-left: 16px">{{$t('allUsers')}}</span>
         </el-menu-item>
         <el-menu-item @click="router.push({name: 'all-email'})" index="all-email" v-perm="'all-email:query'"
                       :class="route.meta.name === 'all-email' ? 'choose-item' : ''">
-          <span class="icon-chip" style="background:rgba(45,212,191,.14)"><Icon icon="fluent:mail-list-28-regular" width="17" height="17" style="color:#5eead4" /></span>
-          <span class="menu-name" style="margin-left: 12px">{{$t('allMail')}}</span>
+          <Icon icon="fluent:mail-list-28-regular" width="22" height="22" />
+          <span class="menu-name" style="margin-left: 15px">{{$t('allMail')}}</span>
         </el-menu-item>
         <el-menu-item @click="router.push({name: 'role'})" index="role" v-perm="'role:query'"
                       :class="route.meta.name === 'role' ? 'choose-item' : ''">
-          <span class="icon-chip" style="background:rgba(251,146,60,.14)"><Icon icon="fluent:lock-closed-16-regular" width="17" height="17" style="color:#fdba74" /></span>
-          <span class="menu-name" style="margin-left: 12px">{{$t('permissions')}}</span>
+          <Icon icon="fluent:lock-closed-16-regular" width="22" height="22" />
+          <span class="menu-name" style="margin-left: 15px">{{$t('permissions')}}</span>
         </el-menu-item>
         <el-menu-item @click="router.push({name: 'reg-key'})" index="reg-key" v-perm="'reg-key:query'"
                       :class="route.meta.name === 'reg-key' ? 'choose-item' : ''">
-          <span class="icon-chip" style="background:rgba(52,211,153,.14)"><Icon icon="fluent:fingerprint-20-filled" width="17" height="17" style="color:#6ee7b7" /></span>
-          <span class="menu-name" style="margin-left: 12px">{{$t('inviteCode')}}</span>
+          <Icon icon="fluent:fingerprint-20-filled" width="22" height="22" />
+          <span class="menu-name" style="margin-left: 15px">{{$t('inviteCode')}}</span>
         </el-menu-item>
         <el-menu-item @click="router.push({name: 'sys-setting'})" index="sys-setting" v-perm="'setting:query'"
                       :class="route.meta.name === 'sys-setting' ? 'choose-item' : ''">
-          <span class="icon-chip" style="background:rgba(148,163,184,.16)"><Icon icon="eos-icons:system-ok-outlined" width="17" height="17" style="color:#a8bdd0" /></span>
-          <span class="menu-name" style="margin-left: 12px">{{$t('SystemSettings')}}</span>
+          <Icon icon="eos-icons:system-ok-outlined" width="18" height="18" style="margin-left: 2px" />
+          <span class="menu-name" style="margin-left: 17px">{{$t('SystemSettings')}}</span>
         </el-menu-item>
       </el-menu>
     </div>
@@ -144,11 +144,6 @@ const route = useRoute();
   .el-menu-item:hover {
     background: rgba(255, 255, 255, 0.08) !important;
   }
-}
-
-.icon-chip {
-  width: 30px; height: 30px; border-radius: 10px; flex: none;
-  display: inline-flex; align-items: center; justify-content: center;
 }
 
 .menu-name {
